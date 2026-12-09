@@ -1,5 +1,11 @@
 import { siteText } from './site-language.js';
 
+const formText = (form, polish, english) => {
+  if (form?.lang === 'pl') return polish;
+  if (form?.lang === 'en') return english;
+  return siteText(polish, english);
+};
+
 const setFormState = (form, state, message = '') => {
   const submit = form.querySelector('[data-bemke-contact-submit]');
   const status = form.querySelector('[data-bemke-contact-status]');
@@ -145,7 +151,8 @@ const initCustomSelect = (select) => {
   const syncValue = () => {
     const selectedOption = nativeOptions.find((option) => option.value === select.value);
 
-    value.textContent = selectedOption?.textContent || select.options[0]?.textContent || 'Please select';
+    value.textContent = selectedOption?.textContent || select.options[0]?.textContent
+      || formText(select.form, 'Wybierz temat', 'Please select');
     value.classList.toggle('is-placeholder', !selectedOption);
     customOptions.forEach((option) => {
       option.setAttribute('aria-selected', String(option.dataset.value === select.value));
@@ -290,7 +297,7 @@ const validateCustomSelects = (form) => {
     button?.setAttribute('aria-invalid', 'true');
 
     if (error instanceof HTMLElement) {
-      error.textContent = siteText('Wybierz temat wiadomości.', 'Please select who you wish to contact.');
+      error.textContent = formText(form, 'Wybierz temat wiadomości.', 'Please select who you wish to contact.');
       error.hidden = false;
     }
 
@@ -312,7 +319,8 @@ const submitContactForm = async (form) => {
 
   const formData = new FormData(form);
   formData.set('bemke_contact_ajax', '1');
-  setFormState(form, 'loading', siteText('Wysyłamy Twoją wiadomość…', 'Sending your message…'));
+  const failureMessage = formText(form, 'Nie udało się wysłać wiadomości. Spróbuj ponownie.', 'We could not send your message. Please try again.');
+  setFormState(form, 'loading', formText(form, 'Wysyłamy Twoją wiadomość…', 'Sending your message…'));
 
   try {
     const response = await fetch(form.action, {
@@ -325,18 +333,14 @@ const submitContactForm = async (form) => {
     const message = payload?.data?.message;
 
     if (!response.ok || payload?.success !== true) {
-      throw new Error(message || siteText('Nie udało się wysłać wiadomości. Spróbuj ponownie.', 'We could not send your message. Please try again.'));
+      setFormState(form, 'error', message || failureMessage);
+      return;
     }
 
     form.reset();
-    setFormState(form, 'success', message || siteText('Dziękujemy. Twoja wiadomość została wysłana.', 'Thank you. Your message has been sent.'));
-  } catch (error) {
-    const message =
-      error instanceof Error && error.message
-        ? error.message
-        : siteText('Nie udało się wysłać wiadomości. Spróbuj ponownie.', 'We could not send your message. Please try again.');
-
-    setFormState(form, 'error', message);
+    setFormState(form, 'success', message || formText(form, 'Dziękujemy. Twoja wiadomość została wysłana.', 'Thank you. Your message has been sent.'));
+  } catch {
+    setFormState(form, 'error', failureMessage);
   } finally {
     form.removeAttribute('aria-busy');
 

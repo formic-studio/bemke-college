@@ -103,12 +103,12 @@ function bemke_college_contact_copy( string $text, bool $polish ): string {
 		'First name' => 'Imię',
 		'Surname' => 'Nazwisko',
 		'Email address' => 'Adres e-mail',
-		'Telephone' => 'Telefon',
-		'Select who you wish to contact' => 'Wybierz temat wiadomości',
+		'Telephone' => 'Numer telefonu',
+		'Select who you wish to contact' => 'Temat wiadomości',
 		'Please select' => 'Wybierz temat',
 		'Message' => 'Wiadomość',
-		'I have read the %s and understand how my data will be used to respond to this enquiry.' => 'Znam %s i wiem, w jaki sposób moje dane zostaną wykorzystane do udzielenia odpowiedzi na to zapytanie.',
-		'Privacy Policy' => 'politykę prywatności',
+		'I have read the %s and understand how my data will be used to respond to this enquiry.' => 'Potwierdzam zapoznanie się z %s i wiem, jak moje dane zostaną wykorzystane, aby udzielić mi odpowiedzi.',
+		'Privacy Policy' => 'polityką prywatności',
 		'Send message' => 'Wyślij wiadomość',
 		'Sending…' => 'Wysyłanie…',
 		'Admissions' => 'Rekrutacja',
@@ -134,17 +134,39 @@ function bemke_college_contact_copy( string $text, bool $polish ): string {
 	return $translations[ $text ] ?? $text;
 }
 
+/** Resolve the language of the page displaying the shortcode. */
+function bemke_college_contact_is_polish(): bool {
+	if ( is_singular() && function_exists( 'pll_get_post_language' ) ) {
+		$language = pll_get_post_language( get_queried_object_id(), 'slug' );
+		if ( $language ) {
+			return 'pl' === $language;
+		}
+	}
+
+	if ( function_exists( 'pll_current_language' ) ) {
+		$language = pll_current_language( 'slug' );
+		if ( $language ) {
+			return 'pl' === $language;
+		}
+	}
+
+	return 1 === preg_match( '/^pl(?:[_-]|$)/i', get_locale() );
+}
+
 /**
  * Render the contact form.
  */
-function bemke_college_render_contact_form(): string {
+function bemke_college_render_contact_form( $atts = array() ): string {
 	static $instance = 0;
 
 	++$instance;
 
+	$atts               = shortcode_atts( array( 'lang' => '' ), $atts, 'bemke_college_contact_form' );
+	$language           = $atts['lang'];
+	$polish             = in_array( $language, array( 'pl', 'en' ), true ) ? 'pl' === $language : bemke_college_contact_is_polish();
+	$language           = $polish ? 'pl' : 'en';
 	$prefix             = 'bemke-contact-' . $instance;
 	$privacy_policy_url = get_privacy_policy_url();
-	$polish             = function_exists( 'pll_current_language' ) && 'pl' === pll_current_language( 'slug' );
 	$copy               = static function ( string $text ) use ( $polish ): string {
 		return bemke_college_contact_copy( $text, $polish );
 	};
@@ -169,7 +191,7 @@ function bemke_college_render_contact_form(): string {
 	}
 
 	if ( ! $privacy_policy_url ) {
-		$privacy_policy_url = home_url( '/privacy-policy/' );
+		$privacy_policy_url = home_url( $polish ? '/pl/polityka-prywatnosci/' : '/privacy-policy/' );
 	}
 
 	ob_start();
@@ -178,11 +200,12 @@ function bemke_college_render_contact_form(): string {
 		<form
 			class="bemke-contact-form"
 			data-bemke-contact-form
+			lang="<?php echo esc_attr( $language ); ?>"
 			action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
 			method="post"
 		>
 			<input type="hidden" name="action" value="<?php echo esc_attr( BEMKE_COLLEGE_CONTACT_ACTION ); ?>">
-			<input type="hidden" name="bemke_contact_language" value="<?php echo $polish ? 'pl' : 'en'; ?>">
+			<input type="hidden" name="bemke_contact_language" value="<?php echo esc_attr( $language ); ?>">
 			<input type="hidden" name="bemke_contact_ajax" value="0" data-bemke-contact-ajax>
 			<input type="hidden" name="bemke_contact_created_at" value="<?php echo esc_attr( (string) time() ); ?>">
 			<input type="hidden" name="bemke_contact_source" value="<?php echo esc_url( get_permalink() ); ?>">
@@ -280,9 +303,10 @@ function bemke_college_contact_is_ajax_request(): bool {
  * Return a consistent JSON response or redirect for the no-JavaScript fallback.
  */
 function bemke_college_contact_respond( bool $success, string $message, int $status_code = 200 ): void {
+	$polish = 'pl' === bemke_college_contact_post_text( 'bemke_contact_language' );
+
 	if ( bemke_college_contact_is_ajax_request() ) {
-		$polish = 'pl' === bemke_college_contact_post_text( 'bemke_contact_language' );
-		$data   = array( 'message' => bemke_college_contact_copy( $message, $polish ) );
+		$data = array( 'message' => bemke_college_contact_copy( $message, $polish ) );
 
 		if ( $success ) {
 			wp_send_json_success( $data, $status_code );
@@ -294,7 +318,7 @@ function bemke_college_contact_respond( bool $success, string $message, int $sta
 	$redirect_url = wp_get_referer();
 
 	if ( ! $redirect_url ) {
-		$redirect_url = home_url( '/contact/' );
+		$redirect_url = home_url( $polish ? '/pl/kontakt/' : '/contact/' );
 	}
 
 	$redirect_url = remove_query_arg( 'bemke-contact', $redirect_url );
