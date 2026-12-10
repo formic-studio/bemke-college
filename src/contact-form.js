@@ -323,7 +323,8 @@ const submitContactForm = async (form) => {
   setFormState(form, 'loading', formText(form, 'Wysyłamy Twoją wiadomość…', 'Sending your message…'));
 
   try {
-    const response = await fetch(form.action, {
+    // WordPress's hidden action field shadows the form.action property.
+    const response = await fetch(form.getAttribute('action'), {
       method: 'POST',
       body: formData,
       credentials: 'same-origin',
