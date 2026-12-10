@@ -28,16 +28,16 @@ Adresy odbiorców są zapisane wyłącznie po stronie WordPressa w `inc/contact-
 
 | Temat | To | Cc |
 | --- | --- | --- |
-| Admissions | admissions@bemke.pl | katarzyna.baran@bemke.pl |
-| Scholarships & Financial Aid | admissions@bemke.pl | katarzyna.baran@bemke.pl |
-| Open Days & School Visits | admissions@bemke.pl | — |
+| Admissions | admissions@bemkecollege.pl | katarzyna.baran@bemke.pl |
+| Scholarships & Financial Aid | admissions@bemkecollege.pl | katarzyna.baran@bemke.pl |
+| Open Days & School Visits | admissions@bemkecollege.pl | — |
 | Fees & Payments | katarzyna.baran@bemke.pl | — |
 | Safeguarding | erik.lutley@bemke.pl | — |
 | Careers | erik.lutley@bemke.pl | — |
 | Press & Media | anna.kutrzuba@bemke.pl | — |
 | Marketing | marta.stach@bemke.pl | — |
 | Partnerships & Support | katarzyna.ostrowska@bemke.pl | — |
-| General Enquiry | admissions@bemke.pl | — |
+| General Enquiry | admissions@bemkecollege.pl | — |
 
 Mapę można zmienić w kodzie albo przez filtr `bemke_college_contact_topics`.
 

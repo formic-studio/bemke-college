@@ -34,17 +34,17 @@ function bemke_college_contact_topics(): array {
 	$topics = array(
 		'admissions'                 => array(
 			'label' => 'Admissions',
-			'to'    => 'admissions@bemke.pl',
+			'to'    => 'admissions@bemkecollege.pl',
 			'cc'    => array( 'katarzyna.baran@bemke.pl' ),
 		),
 		'scholarships-financial-aid' => array(
 			'label' => 'Scholarships & Financial Aid',
-			'to'    => 'admissions@bemke.pl',
+			'to'    => 'admissions@bemkecollege.pl',
 			'cc'    => array( 'katarzyna.baran@bemke.pl' ),
 		),
 		'open-days-school-visits'    => array(
 			'label' => 'Open Days & School Visits',
-			'to'    => 'admissions@bemke.pl',
+			'to'    => 'admissions@bemkecollege.pl',
 			'cc'    => array(),
 		),
 		'fees-payments'              => array(
@@ -79,7 +79,7 @@ function bemke_college_contact_topics(): array {
 		),
 		'general-enquiry'            => array(
 			'label' => 'General Enquiry',
-			'to'    => 'admissions@bemke.pl',
+			'to'    => 'admissions@bemkecollege.pl',
 			'cc'    => array(),
 		),
 	);
