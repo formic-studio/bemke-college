@@ -259,10 +259,21 @@ const initInstagramInfiniteLoopFeature = () => {
   });
 };
 
+const initAnnouncementBarFeature = () => {
+  const bar = document.querySelector('body.bricks-is-frontend #brxe-gycqen');
+
+  if (bar && window.self === window.top) {
+    import('./announcement-bar.js').then(({ initAnnouncementBar }) => {
+      initAnnouncementBar(bar);
+    });
+  }
+};
+
 const initBemkeCollege = () => {
   document.documentElement.classList.add('bemke-college-js');
   initMotionPreference();
   initAccessibilityMotionSwitch();
+  initAnnouncementBarFeature();
   initHeroIntroFeature();
   initDecorativeVideoMotion();
   initBricksFormA11y();

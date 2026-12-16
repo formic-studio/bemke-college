@@ -34,6 +34,42 @@ body {
   color: var(--bemke-color-text);
 }
 
+/* Keep the original Bricks announcements scrollable before JS and with motion off. */
+body.bricks-is-frontend #brxe-gycqen {
+  flex-flow: row nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+body.bricks-is-frontend #brxe-gycqen .brxe-text-basic {
+  flex: none;
+  max-width: none;
+}
+
+body.bricks-is-frontend #brxe-gycqen.bemke-announcement-moving {
+  overflow: hidden;
+  overflow: clip;
+}
+
+body.bricks-is-frontend #brxe-gycqen:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.bemke-announcement-track,
+.bemke-announcement-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  column-gap: inherit;
+  width: max-content;
+}
+
+.bemke-announcement-track {
+  margin-inline: auto;
+}
+
 /* Bricks supplies the feed cards. The theme turns their row into a continuous,
    duplicated track so refreshed Instagram query results keep the same motion. */
 .bemke-infinity-loop-track {
