@@ -260,7 +260,7 @@ const initInstagramInfiniteLoopFeature = () => {
 };
 
 const initAnnouncementBarFeature = () => {
-  const bar = document.querySelector('body.bricks-is-frontend #brxe-gycqen');
+  const bar = document.querySelector('body.bricks-is-frontend :is(#brxe-gycqen, #brxe-xvwfer)');
 
   if (bar && window.self === window.top) {
     import('./announcement-bar.js').then(({ initAnnouncementBar }) => {

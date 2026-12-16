@@ -34,27 +34,27 @@ body {
   color: var(--bemke-color-text);
 }
 
-/* Keep the original Bricks announcements scrollable before JS and with motion off. */
-body.bricks-is-frontend #brxe-gycqen {
+/* Bricks uses separate announcement sections on the English and Polish homepages. */
+body.bricks-is-frontend :is(#brxe-gycqen, #brxe-xvwfer) {
   flex-flow: row nowrap;
   justify-content: flex-start;
   overflow-x: auto;
   white-space: nowrap;
-}
 
-body.bricks-is-frontend #brxe-gycqen .brxe-text-basic {
-  flex: none;
-  max-width: none;
-}
+  & .brxe-text-basic {
+    flex: none;
+    max-width: none;
+  }
 
-body.bricks-is-frontend #brxe-gycqen.bemke-announcement-moving {
-  overflow: hidden;
-  overflow: clip;
-}
+  &.bemke-announcement-moving {
+    overflow: hidden;
+    overflow: clip;
+  }
 
-body.bricks-is-frontend #brxe-gycqen:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -2px;
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
 }
 
 .bemke-announcement-track,
