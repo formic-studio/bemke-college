@@ -37,7 +37,6 @@ export function initFooter() {
   // Keep any translations entered in Bricks after the template was copied.
   if (!isEnglishPage()) {
     const translations = [
-      [topLink, 'To the top', 'Do góry'],
       [footer.querySelector('#brxe-xklaii'), 'We are part of Bemke Hub', 'Jesteśmy częścią Hubu Edukacyjnego Bemke'],
       [footer.querySelector('#brxe-hgwlms'), 'Project Director', 'Dyrektorka projektu'],
     ];
