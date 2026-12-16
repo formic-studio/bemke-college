@@ -6,6 +6,7 @@ import { initDecorativeVideoMotion } from './decorative-video-motion.js';
 import { initMobileMenu } from './mobile-menu.js';
 import { initMegaMenu } from './mega-menu.js';
 import { initOnePageLinks } from './one-page-links.js';
+import { initFooter } from './footer.js';
 import { initWcagToolbar } from './wcag-toolbar.js';
 import { initLanguageSwitcher } from './language-switcher.js';
 import { initHistoryTabs } from './history-tabs.js';
@@ -298,6 +299,7 @@ const initBemkeCollege = () => {
   initLanguageSwitcher();
   initMegaMenu();
   initMobileMenu();
+  initFooter();
   initOnePageLinks();
 };
 

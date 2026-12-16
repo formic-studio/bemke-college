@@ -113,5 +113,7 @@ html:root {
     --fs-caption-big: 1.6rem; /* mobile */
     --fs-caption: 1.4rem; /* mobile */
     --fs-caption-small: 1.3rem; /* mobile */
+    --fs-footer-name: 2.4rem;
+    --fs-footer-role: 1.5rem;
   }
 }

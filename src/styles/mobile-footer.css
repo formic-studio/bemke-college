@@ -1,0 +1,142 @@
+@media (max-width: 767px) {
+  #brx-footer .bemke-mobile-footer {
+    background-color: #410014;
+    color: var(--color-cream-3);
+    padding-bottom: 0;
+    text-align: center;
+
+    & #brxe-xsbiqc {
+      align-items: center;
+      gap: var(--space-64);
+      padding: var(--space-32) var(--space-32) var(--space-24);
+    }
+
+    & #brxe-xsbiqc > * {
+      order: 0;
+    }
+
+    & #brxe-gamqyz,
+    & #brxe-zxulsz {
+      display: none;
+    }
+
+    /* Bemke Hub */
+    & #brxe-gfgxar,
+    & #brxe-bqqolp {
+      row-gap: var(--space-6);
+      align-items: center;
+    }
+
+    & #brxe-zcbuvc {
+      font-size: var(--fs-body-l);
+      letter-spacing: 0.02em;
+      line-height: 2.2rem;
+    }
+
+    & #brxe-ckrqrr {
+      background-image: none;
+      font-size: var(--fs-link);
+      letter-spacing: 0.02em;
+      line-height: 1.7rem;
+      text-decoration: underline;
+      text-underline-offset: 0.12em;
+    }
+
+    /* The social links keep their original Bricks SVGs and destinations. */
+    & #brxe-ywjhog {
+      column-gap: 26.335px;
+      justify-content: center;
+    }
+
+    & .social-link svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    & #brxe-iqiqii {
+      width: 46px;
+      height: 46px;
+    }
+
+    /* Contact */
+    & #brxe-wjmpzy {
+      row-gap: var(--space-24);
+      color: var(--color-baby-blue);
+    }
+
+    & #brxe-qihfhn {
+      font-family: "Season Sans", sans-serif;
+      font-size: var(--fs-caption);
+      letter-spacing: 0.04em;
+      line-height: 1.5rem;
+    }
+
+    & #brxe-uohtaz {
+      font-family: "Season Mix", serif;
+      font-size: var(--fs-footer-name);
+      letter-spacing: 0.02em;
+      line-height: 2.9rem;
+      text-transform: uppercase;
+    }
+
+    & #brxe-zzsgij {
+      font-size: var(--fs-footer-role);
+      letter-spacing: 0.02em;
+      line-height: 1.8rem;
+    }
+
+    & .bemke-footer-call {
+      --bemke-college-button-bg: #9d3d3f;
+      --bemke-college-button-text: var(--color-baby-blue);
+      margin-top: var(--space-24);
+    }
+
+    & #brxe-biebnt {
+      font-size: var(--fs-h4);
+      letter-spacing: 0.04em;
+      line-height: 2.1rem;
+      padding-block: 1.2rem;
+      margin-block: -1.2rem;
+    }
+
+    /* Legal links and wordmark */
+    & #brxe-nozilj {
+      color: #c48a8b;
+      row-gap: var(--space-24);
+    }
+
+    & #brxe-ooqyry {
+      height: 0;
+      margin: 0;
+    }
+
+    & #brxe-ooqyry .line {
+      transform: scaleY(0.5);
+    }
+
+    & :is(#brxe-ueryky, address, #brxe-difrze) {
+      font-family: "Season Mix", serif;
+      font-size: var(--fs-caption);
+      font-style: normal;
+      line-height: 1.5rem;
+      letter-spacing: 0.02em;
+      margin: 0;
+      text-transform: none;
+    }
+
+    & #brxe-jkdhpf {
+      order: 1;
+      padding: 0;
+    }
+
+    & #brxe-jazhcv {
+      width: 193.801px;
+      height: 40.754px;
+    }
+  }
+
+  /* The fixed announcements cover the bottom edge on the homepage only. */
+  body:has(#brxe-gycqen) #brx-footer .bemke-mobile-footer {
+    padding-bottom: calc(2 * var(--space-16) + 1.3 * var(--fs-body-l));
+  }
+}
