@@ -27,12 +27,24 @@ export function initFooter() {
   const footer = document.querySelector('body.bricks-is-frontend #brx-footer');
   if (!footer || window.self !== window.top) return;
 
-  const topLink = footer.querySelector('a#brxe-biebnt');
-  if (topLink) prepareTopLink(topLink);
-  if (!topLink || !isEnglishPage()) return;
+  const topLink = footer.querySelector('#brxe-jkdhpf a.brxe-text-link');
+  if (!topLink) return;
+  prepareTopLink(topLink);
 
-  const hub = footer.querySelector('a#brxe-ckrqrr[href="www.bemke.pl"]');
+  const hub = footer.querySelector('#brxe-axvxbk a[href="www.bemke.pl"]');
   if (hub) hub.href = 'https://bemke.pl/';
+
+  // Keep any translations entered in Bricks after the template was copied.
+  if (!isEnglishPage()) {
+    const translations = [
+      [topLink, 'To the top', 'Do góry'],
+      [footer.querySelector('#brxe-xklaii'), 'We are part of Bemke Hub', 'Jesteśmy częścią Hubu Edukacyjnego Bemke'],
+      [footer.querySelector('#brxe-hgwlms'), 'Project Director', 'Dyrektorka projektu'],
+    ];
+    translations.forEach(([element, english, polish]) => {
+      if (element?.textContent.trim() === english) element.textContent = polish;
+    });
+  }
 
   const socialLabels = {
     'brxe-wezzjv': 'Instagram',
@@ -46,7 +58,7 @@ export function initFooter() {
   const mobile = window.matchMedia('(max-width: 767px)');
   const loadMobileFooter = () => {
     import('./mobile-footer.js').then(({ initMobileFooter }) => {
-      initMobileFooter(footer, mobile);
+      initMobileFooter(footer, mobile, topLink);
     });
   };
 

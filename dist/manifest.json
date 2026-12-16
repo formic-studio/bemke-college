@@ -12,7 +12,7 @@
     "name": "gsap"
   },
   "src/announcement-bar.js": {
-    "file": "assets/announcement-bar.qjK5XeLc.js",
+    "file": "assets/announcement-bar.DoX9D9DM.js",
     "name": "announcement-bar",
     "src": "src/announcement-bar.js",
     "isDynamicEntry": true,
@@ -21,7 +21,7 @@
     ]
   },
   "src/bricks-slider.js": {
-    "file": "assets/bricks-slider.SaEEqZhG.js",
+    "file": "assets/bricks-slider.C8ctVfXE.js",
     "name": "bricks-slider",
     "src": "src/bricks-slider.js",
     "isDynamicEntry": true,
@@ -31,7 +31,7 @@
     ]
   },
   "src/campus-map.js": {
-    "file": "assets/campus-map.DkuVX5Ca.js",
+    "file": "assets/campus-map.Cwi-Vpjs.js",
     "name": "campus-map",
     "src": "src/campus-map.js",
     "isDynamicEntry": true,
@@ -44,7 +44,7 @@
     ]
   },
   "src/contact-form.js": {
-    "file": "assets/contact-form.jXvnzmXb.js",
+    "file": "assets/contact-form.DFf_vBWP.js",
     "name": "contact-form",
     "src": "src/contact-form.js",
     "isDynamicEntry": true,
@@ -53,7 +53,7 @@
     ]
   },
   "src/hero-intro.js": {
-    "file": "assets/hero-intro.CRieVORo.js",
+    "file": "assets/hero-intro.CRVwZ_Oa.js",
     "name": "hero-intro",
     "src": "src/hero-intro.js",
     "isDynamicEntry": true,
@@ -63,7 +63,7 @@
     ]
   },
   "src/image-up-reveal.js": {
-    "file": "assets/image-up-reveal.D_NonI5U.js",
+    "file": "assets/image-up-reveal.CQbfQNVZ.js",
     "name": "image-up-reveal",
     "src": "src/image-up-reveal.js",
     "isDynamicEntry": true,
@@ -74,7 +74,7 @@
     ]
   },
   "src/instagram-infinite-loop.js": {
-    "file": "assets/instagram-infinite-loop.CvnyzWAb.js",
+    "file": "assets/instagram-infinite-loop.CVE_Vc65.js",
     "name": "instagram-infinite-loop",
     "src": "src/instagram-infinite-loop.js",
     "isDynamicEntry": true,
@@ -83,7 +83,7 @@
     ]
   },
   "src/main.js": {
-    "file": "assets/main.BgDIOkVN.js",
+    "file": "assets/main.C6g1_Hz5.js",
     "name": "main",
     "src": "src/main.js",
     "isEntry": true,
@@ -106,7 +106,7 @@
       "src/announcement-bar.js"
     ],
     "css": [
-      "assets/main.C9ekg1ua.css"
+      "assets/main.BMDf8VRF.css"
     ]
   },
   "src/media/campus-map-desktop.webp": {
@@ -118,12 +118,15 @@
     "src": "src/media/campus-map-mobile.webp"
   },
   "src/mobile-footer.js": {
-    "file": "assets/mobile-footer.BG4gbtBU.js",
+    "file": "assets/mobile-footer.BtBYLC31.js",
     "name": "mobile-footer",
     "src": "src/mobile-footer.js",
     "isDynamicEntry": true,
+    "imports": [
+      "src/main.js"
+    ],
     "css": [
-      "assets/mobile-footer.DGYNuIso.css"
+      "assets/mobile-footer.7NeydeoM.css"
     ]
   },
   "src/mobile-scroll.js": {
@@ -133,7 +136,7 @@
     "isDynamicEntry": true
   },
   "src/number-counter.js": {
-    "file": "assets/number-counter.CEDeP7Fp.js",
+    "file": "assets/number-counter.DtiESW2z.js",
     "name": "number-counter",
     "src": "src/number-counter.js",
     "isDynamicEntry": true,
@@ -150,7 +153,7 @@
     "isDynamicEntry": true
   },
   "src/process-timeline.js": {
-    "file": "assets/process-timeline.DNLlL651.js",
+    "file": "assets/process-timeline.CdB1Ocpy.js",
     "name": "process-timeline",
     "src": "src/process-timeline.js",
     "isDynamicEntry": true,
@@ -170,7 +173,7 @@
     ]
   },
   "src/reverse-cards.js": {
-    "file": "assets/reverse-cards.Cqm7qEHn.js",
+    "file": "assets/reverse-cards.DHl2cLCs.js",
     "name": "reverse-cards",
     "src": "src/reverse-cards.js",
     "isDynamicEntry": true,
@@ -179,7 +182,7 @@
     ]
   },
   "src/scroll-expand-images.js": {
-    "file": "assets/scroll-expand-images.BSsAaBrN.js",
+    "file": "assets/scroll-expand-images.D7Lw7aht.js",
     "name": "scroll-expand-images",
     "src": "src/scroll-expand-images.js",
     "isDynamicEntry": true,
@@ -190,7 +193,7 @@
     ]
   },
   "src/scroll-highlight.js": {
-    "file": "assets/scroll-highlight.DUWWBKCQ.js",
+    "file": "assets/scroll-highlight.CkGwVaa1.js",
     "name": "scroll-highlight",
     "src": "src/scroll-highlight.js",
     "isDynamicEntry": true,
@@ -202,7 +205,7 @@
     ]
   },
   "src/scroll-reveal.js": {
-    "file": "assets/scroll-reveal.Dp8VIsnO.js",
+    "file": "assets/scroll-reveal.D9ePE2IP.js",
     "name": "scroll-reveal",
     "src": "src/scroll-reveal.js",
     "isDynamicEntry": true,

@@ -318,7 +318,8 @@ function createInfiniteLoop(track) {
       const inset = 16;
 
       if (itemRect.left < viewportRect.left + inset) {
-        applyOffset(offset + itemRect.left - viewportRect.left - inset);
+        // A negative offset would wrap to the clone and leave keyboard focus offscreen.
+        applyOffset(Math.max(0, offset + itemRect.left - viewportRect.left - inset));
       } else if (itemRect.right > viewportRect.right - inset) {
         applyOffset(offset + itemRect.right - viewportRect.right + inset);
       }

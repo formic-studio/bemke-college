@@ -1,19 +1,21 @@
 import './styles/mobile-footer.css';
+import { siteText } from './site-language.js';
 
-export function initMobileFooter(footer, mobile) {
+export function initMobileFooter(footer, mobile, topLink) {
   const section = footer.querySelector('#brxe-lagemk');
   const socials = footer.querySelector('#brxe-mzdlia');
   const contact = footer.querySelector('#brxe-wjmpzy');
   const phone = contact?.querySelector('a[href^="tel:"]');
-  const top = footer.querySelector('#brxe-lgtjmd');
+  const top = topLink.parentElement;
   const privacy = footer.querySelector('#brxe-wmschf');
   if (!section || !socials || !contact || !phone || !top || !privacy) return;
 
   const call = document.createElement('a');
   call.className = 'brxe-button btn bg-pink bemke-footer-call';
   call.href = phone.href;
-  call.textContent = 'CALL';
-  call.setAttribute('aria-label', `Call ${phone.textContent.trim()}`);
+  const callLabel = siteText('Zadzwoń', 'Call');
+  call.textContent = callLabel.toUpperCase();
+  call.setAttribute('aria-label', `${callLabel} ${phone.textContent.trim()}`);
 
   const address = document.createElement('address');
   address.textContent = 'Krakowska 4, 34-124 Klecza Dolna';

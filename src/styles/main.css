@@ -70,6 +70,27 @@ body.bricks-is-frontend :is(#brxe-gycqen, #brxe-xvwfer) {
   margin-inline: auto;
 }
 
+@media (max-width: 767px) {
+  /* At larger text sizes a single word can exceed the available line width. */
+  body.bricks-is-frontend :is(#brxe-cdxnpf, #brxe-euqvqd) {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  /* Allow space for the heading and button in the card above Instagram. */
+  body.bricks-is-frontend #brxe-qtetpw {
+    padding-inline: clamp(var(--space-24), 50% - 13rem, 12.4rem);
+  }
+
+  /* The desktop grid's eleven gaps alone exceed the available phone width.
+     Stack the logo and top link even before the mobile footer module loads. */
+  body.bricks-is-frontend #brx-footer #brxe-jkdhpf {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+  }
+}
+
 /* Bricks supplies the feed cards. The theme turns their row into a continuous,
    duplicated track so refreshed Instagram query results keep the same motion. */
 .bemke-infinity-loop-track {
@@ -80,7 +101,7 @@ body.bricks-is-frontend :is(#brxe-gycqen, #brxe-xvwfer) {
   margin-inline: 0 !important;
   max-width: none;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   width: max-content;
   will-change: transform;
@@ -98,6 +119,13 @@ body.bricks-is-frontend :is(#brxe-gycqen, #brxe-xvwfer) {
 
 .bemke-infinity-loop-viewport {
   position: relative;
+}
+
+/* Keep the wide track clipped and the Instagram link in the same column. */
+body.bricks-is-frontend .brxe-block:has(> .infinity-loop-block) {
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow: clip;
 }
 
 .bemke-infinity-loop-instructions {
@@ -995,6 +1023,19 @@ html[data-bemke-reduced-motion="true"] .scroll-highlight {
 
 .number-counter {
   font-variant-numeric: tabular-nums;
+}
+
+/* Keep the About statistics within the narrow tablet layout. */
+@media (min-width: 768px) and (max-width: 991px) {
+  body.bricks-is-frontend #brxe-raongw {
+    flex-wrap: wrap;
+    gap: var(--space-12);
+  }
+
+  body.bricks-is-frontend #brxe-raongw > .number-card {
+    flex: 1 1 14rem;
+    padding-inline: var(--space-8);
+  }
 }
 
 .reverse-card[data-bemke-reverse-card-ready="1"] {

@@ -21,19 +21,20 @@
     }
 
     /* Bemke Hub */
-    & #brxe-gfgxar,
-    & #brxe-bqqolp {
+    & #brxe-axvxbk > :first-child,
+    & :is(#brxe-bqqolp, #brxe-ypmleg) {
       row-gap: var(--space-6);
       align-items: center;
     }
 
-    & #brxe-zcbuvc {
+    & #brxe-axvxbk > :first-child > .caption-big {
       font-size: var(--fs-body-l);
       letter-spacing: 0.02em;
       line-height: 2.2rem;
+      text-wrap: balance;
     }
 
-    & #brxe-ckrqrr {
+    & #brxe-axvxbk a.brxe-text-link {
       background-image: none;
       font-size: var(--fs-link);
       letter-spacing: 0.02em;
@@ -59,19 +60,19 @@
     }
 
     /* Contact */
-    & #brxe-wjmpzy {
+    & :is(#brxe-wjmpzy, #brxe-nimvru) {
       row-gap: var(--space-24);
       color: var(--color-baby-blue);
     }
 
-    & #brxe-qihfhn {
+    & :is(#brxe-qihfhn, #brxe-onlcxy) {
       font-family: "Season Sans", sans-serif;
       font-size: var(--fs-caption);
       letter-spacing: 0.04em;
       line-height: 1.5rem;
     }
 
-    & #brxe-uohtaz {
+    & #brxe-wjmpzy .font-size-h2 {
       font-family: "Season Mix", serif;
       font-size: var(--fs-footer-name);
       letter-spacing: 0.02em;
@@ -79,7 +80,7 @@
       text-transform: uppercase;
     }
 
-    & #brxe-zzsgij {
+    & :is(#brxe-zzsgij, #brxe-hgwlms) {
       font-size: var(--fs-footer-role);
       letter-spacing: 0.02em;
       line-height: 1.8rem;
@@ -91,7 +92,7 @@
       margin-top: var(--space-24);
     }
 
-    & #brxe-biebnt {
+    & :is(#brxe-biebnt, #brxe-waogpy) {
       font-size: var(--fs-h4);
       letter-spacing: 0.04em;
       line-height: 2.1rem;
@@ -136,7 +137,7 @@
   }
 
   /* The fixed announcements cover the bottom edge on the homepage only. */
-  body:has(#brxe-gycqen) #brx-footer .bemke-mobile-footer {
+  body:has(#brxe-gycqen, #brxe-xvwfer) #brx-footer .bemke-mobile-footer {
     padding-bottom: calc(2 * var(--space-16) + 1.3 * var(--fs-body-l));
   }
 }
