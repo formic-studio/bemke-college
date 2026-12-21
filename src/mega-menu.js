@@ -1,3 +1,5 @@
+import { prepareMenuTrigger } from './menu-trigger.js';
+
 const HEADER_SELECTOR = '#brx-header';
 const MENU_BLOCK_SELECTOR = '.nav-menu.brxe-block';
 const NAV_LIST_SELECTOR =
@@ -38,7 +40,7 @@ const navigateNestedLink = (event) => {
 
 const prepareNestedGroups = (submenu) => {
   submenu
-    .querySelectorAll(':scope > li.menu-item-has-children')
+    .querySelectorAll('li.menu-item-has-children')
     .forEach((item) => {
       const toggle = getToggle(item);
       const nestedSubmenu = getSubmenu(item);
@@ -79,8 +81,8 @@ const prepareNestedGroups = (submenu) => {
       // its own button and native accordion behaviour.
       button?.remove();
 
-      nestedSubmenu.querySelectorAll('a[href]').forEach((link) => {
-        link.addEventListener('click', navigateNestedLink, true);
+      nestedSubmenu.querySelectorAll(':scope > li').forEach((child) => {
+        getLink(child)?.addEventListener('click', navigateNestedLink, true);
       });
     });
 };
@@ -114,50 +116,11 @@ const setItemState = (entry, isOpen) => {
   entry.submenu.classList.toggle('is-college-submenu-open', isOpen);
   entry.submenu.setAttribute('aria-hidden', String(!isOpen));
   entry.submenu.toggleAttribute('inert', !isOpen);
-  entry.link.setAttribute('aria-expanded', String(isOpen));
+  if (entry.trigger !== entry.button) {
+    entry.trigger.setAttribute('aria-expanded', String(isOpen));
+  }
   entry.button?.setAttribute('aria-expanded', String(isOpen));
   setSubmenuFocusable(entry.submenu, isOpen);
-};
-
-const measureSubmenus = (list, entries, isDesktop) => {
-  if (!isDesktop) {
-    entries.forEach(({ submenu }) => {
-      submenu.style.removeProperty('--college-submenu-left');
-      submenu.style.removeProperty('--college-submenu-width');
-      submenu.style.removeProperty('--college-submenu-max-width');
-    });
-    return;
-  }
-
-  const listRect = list.getBoundingClientRect();
-  const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
-
-  entries.forEach((entry) => {
-    const itemRect = entry.item.getBoundingClientRect();
-    const nextItem = entry.item.nextElementSibling;
-    const nextRect = nextItem?.matches('li')
-      ? nextItem.getBoundingClientRect()
-      : null;
-    const left = Math.max(0, itemRect.left - listRect.left);
-    const segmentWidth = Math.max(
-      1,
-      (nextRect?.left ?? itemRect.right) - itemRect.left,
-    );
-    const maxWidth = Math.max(segmentWidth, viewportWidth - itemRect.left);
-
-    entry.submenu.style.setProperty(
-      '--college-submenu-left',
-      `${Math.round(left)}px`,
-    );
-    entry.submenu.style.setProperty(
-      '--college-submenu-width',
-      `${Math.round(segmentWidth)}px`,
-    );
-    entry.submenu.style.setProperty(
-      '--college-submenu-max-width',
-      `${Math.round(maxWidth)}px`,
-    );
-  });
 };
 
 const initHeaderMegaMenu = (header) => {
@@ -175,34 +138,34 @@ const initHeaderMegaMenu = (header) => {
   const navigationRow = menuBlock.closest('.padding-global') ?? menuBlock.parentElement;
   const media = window.matchMedia(DESKTOP_QUERY);
   const items = Array.from(list.children).filter((item) => item.matches('li'));
-  const links = items.map(getLink).filter(Boolean);
   const entries = items
     .map((item, index) => {
       const toggle = getToggle(item);
       const submenu = getSubmenu(item);
-      const link = getLink(item);
       const button = getButton(item);
+      const trigger = toggle && submenu && prepareMenuTrigger(toggle);
 
-      if (!toggle || !submenu || !link) {
+      if (!trigger) {
         return null;
       }
 
       submenu.id ||= `college-desktop-submenu-${index + 1}`;
-      link.id ||= `college-desktop-menu-link-${index + 1}`;
-      link.setAttribute('aria-haspopup', 'true');
-      link.setAttribute('aria-expanded', 'false');
-      submenu.setAttribute('aria-labelledby', link.id);
+      trigger.id ||= `college-desktop-menu-trigger-${index + 1}`;
+      trigger.setAttribute('aria-controls', submenu.id);
+      submenu.setAttribute('aria-labelledby', trigger.id);
+      // The desktop panel is controlled here, including hover on the entire row.
+      item.setAttribute('data-toggle', 'click');
       submenu.classList.add('college-mega-submenu');
       item.classList.add('college-mega-item');
       prepareNestedGroups(submenu);
 
-      if (button) {
+      if (button && button !== trigger) {
         button.setAttribute('aria-controls', submenu.id);
         button.setAttribute('aria-hidden', 'true');
         button.setAttribute('tabindex', '-1');
       }
 
-      const entry = { button, index, item, link, submenu, toggle };
+      const entry = { button, item, trigger, submenu, toggle };
       setItemState(entry, false);
       return entry;
     })
@@ -214,27 +177,41 @@ const initHeaderMegaMenu = (header) => {
 
   let activeEntry = null;
   let closeTimer = 0;
+  let openedByHover = false;
 
   header.setAttribute('data-college-mega-menu-ready', '1');
   navigationRow?.classList.add('bemke-college-navigation-row');
 
   const close = () => {
     window.clearTimeout(closeTimer);
+    if (!activeEntry) {
+      return;
+    }
+
+    setItemState(activeEntry, false);
     activeEntry = null;
     header.classList.remove('is-college-mega-menu-open');
-    entries.forEach((entry) => setItemState(entry, false));
   };
 
-  const open = (entry) => {
+  const open = (entry, hover = false) => {
     if (!media.matches) {
       return;
     }
 
     window.clearTimeout(closeTimer);
+    openedByHover = hover;
+    if (activeEntry === entry) {
+      return;
+    }
+
+    if (activeEntry) {
+      setItemState(activeEntry, false);
+    }
+
     activeEntry = entry;
+    entry.submenu.scrollTop = 0;
     header.classList.add('is-college-mega-menu-open');
-    measureSubmenus(list, entries, true);
-    entries.forEach((candidate) => setItemState(candidate, candidate === entry));
+    setItemState(entry, true);
   };
 
   const scheduleClose = () => {
@@ -243,7 +220,6 @@ const initHeaderMegaMenu = (header) => {
       if (
         activeEntry &&
         (activeEntry.item.matches(':hover') ||
-          activeEntry.toggle.contains(document.activeElement) ||
           activeEntry.submenu.contains(document.activeElement))
       ) {
         return;
@@ -254,95 +230,91 @@ const initHeaderMegaMenu = (header) => {
   };
 
   entries.forEach((entry) => {
-    entry.toggle.addEventListener('pointerenter', () => open(entry));
-    entry.submenu.addEventListener('pointerenter', () => open(entry));
-    entry.toggle.addEventListener('pointerleave', scheduleClose);
-    entry.submenu.addEventListener('pointerleave', scheduleClose);
-    entry.link.addEventListener('focus', () => open(entry));
+    entry.item.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') {
+        return;
+      }
 
-    entry.button?.addEventListener(
-      'click',
-      (event) => {
-        if (!media.matches) {
-          return;
-        }
-
-        event.preventDefault();
-        event.stopImmediatePropagation();
-
-        if (activeEntry === entry) {
-          close();
-        } else {
-          open(entry);
-        }
-      },
-      true,
-    );
-  });
-
-  links
-    .filter((link) => !entries.some((entry) => entry.link === link))
-    .forEach((link) => {
-      link.addEventListener('pointerenter', close);
-      link.addEventListener('focus', close);
+      window.clearTimeout(closeTimer);
+      if (activeEntry !== entry) {
+        open(entry, true);
+      }
+    });
+    entry.item.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'touch') {
+        scheduleClose();
+      }
     });
 
-  header.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && activeEntry) {
-      event.preventDefault();
-      const link = activeEntry.link;
-      close();
-      link.focus({ preventScroll: true });
-      return;
+    if (entry.trigger !== entry.button) {
+      entry.trigger.addEventListener('focus', () => open(entry));
     }
 
-    if (!media.matches) {
-      return;
-    }
+    // Handle ArrowDown before Bricks moves focus to the next top-level item.
+    entry.toggle.addEventListener('keydown', (event) => {
+      if (!media.matches || event.key !== 'ArrowDown') {
+        return;
+      }
 
-    const entry = entries.find(
-      (candidate) =>
-        candidate.toggle.contains(event.target) ||
-        candidate.submenu.contains(event.target),
-    );
-
-    if (
-      entry &&
-      event.key === 'ArrowDown' &&
-      entry.toggle.contains(event.target)
-    ) {
       event.preventDefault();
+      event.stopPropagation();
       open(entry);
       entry.submenu.querySelector('a[href]')?.focus({ preventScroll: true });
+    });
+
+    entry.button?.addEventListener('click', (event) => {
+      if (!media.matches) {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      // The first click after a mouse preview must not immediately hide the links.
+      if (activeEntry === entry && !openedByHover) {
+        close();
+      } else {
+        open(entry);
+      }
+    });
+  });
+
+  list.addEventListener('focusin', (event) => {
+    if (activeEntry && !activeEntry.item.contains(event.target)) {
+      close();
     }
   });
 
-  header.addEventListener('focusout', () => {
-    window.setTimeout(() => {
-      if (!header.contains(document.activeElement)) {
-        close();
-      }
-    }, 0);
+  items
+    .filter((item) => !getSubmenu(item))
+    .forEach((item) => item.addEventListener('pointerenter', close));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !activeEntry) {
+      return;
+    }
+
+    if (activeEntry.item.contains(event.target)) {
+      event.preventDefault();
+      activeEntry.trigger.focus({ preventScroll: true });
+    }
+
+    close();
+  });
+
+  list.addEventListener('focusout', (event) => {
+    if (!list.contains(event.relatedTarget)) {
+      close();
+    }
   });
 
   document.addEventListener('pointerdown', (event) => {
-    if (!header.contains(event.target)) {
+    if (!list.contains(event.target)) {
       close();
     }
   });
 
-  const refresh = () => {
-    measureSubmenus(list, entries, media.matches);
-
-    if (!media.matches) {
-      close();
-    }
-  };
-
-  media.addEventListener('change', refresh);
-  window.addEventListener('resize', refresh);
-  document.fonts?.ready.then(refresh);
-  refresh();
+  media.addEventListener('change', close);
 };
 
 export const initMegaMenu = () => {

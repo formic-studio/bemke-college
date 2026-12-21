@@ -1,3 +1,5 @@
+import { prepareMenuTrigger } from './menu-trigger.js';
+
 const HEADER_SELECTOR = '#brx-header';
 const MENU_ELEMENT_SELECTOR = '.nav-menu.brxe-block > .brxe-nav-menu';
 const MOBILE_QUERY = '(max-width: 991px)';
@@ -169,29 +171,36 @@ const createAccessibilityPanel = (toolbar, content, media) => {
 };
 
 const prepareSubmenus = (menu) => {
-  menu.querySelectorAll(':scope > li > .sub-menu').forEach((submenu, index) => {
+  menu.querySelectorAll('li > .sub-menu').forEach((submenu, index) => {
     const item = submenu.parentElement;
-    const button = item?.querySelector(':scope > .brx-submenu-toggle > button');
+    const isTopLevel = item.parentElement === menu;
+    const toggle = item.querySelector(':scope > .brx-submenu-toggle');
+    const button = toggle?.querySelector(':scope > button');
 
-    submenu.id ||= `bemke-college-mobile-submenu-${index + 1}`;
-    submenu.setAttribute(
-      'aria-hidden',
-      item?.classList.contains('open') ? 'false' : 'true',
-    );
-    button?.setAttribute('aria-controls', submenu.id);
-
-    if (!item) {
-      return;
+    if (isTopLevel && toggle) {
+      prepareMenuTrigger(toggle);
     }
 
-    new MutationObserver(() => {
+    submenu.id ||= `bemke-college-mobile-submenu-${index + 1}`;
+    button?.setAttribute('aria-controls', submenu.id);
+
+    const syncSubmenu = () => {
       const isOpen = item.classList.contains('open');
       submenu.setAttribute('aria-hidden', String(!isOpen));
-      menu.classList.toggle(
-        'bemke-mobile-menu--has-open-submenu',
-        Boolean(menu.querySelector(':scope > li.open')),
-      );
-    }).observe(item, { attributes: true, attributeFilter: ['class'] });
+      submenu.toggleAttribute('inert', !isOpen);
+      if (isTopLevel) {
+        menu.classList.toggle(
+          'bemke-mobile-menu--has-open-submenu',
+          Boolean(menu.querySelector(':scope > li.open')),
+        );
+      }
+    };
+
+    syncSubmenu();
+    new MutationObserver(syncSubmenu).observe(item, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
   });
 };
 
