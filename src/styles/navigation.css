@@ -384,12 +384,13 @@
     :is(ul.sub-menu, .college-mega-group__links) {
     background: transparent !important;
     box-shadow: none !important;
+    box-sizing: border-box;
     display: flex !important;
     flex-direction: column;
     gap: 0;
     margin: 0;
     opacity: 1 !important;
-    padding: 0 !important;
+    padding: 0 0 0 1.2rem !important;
     position: static !important;
     transform: none !important;
     visibility: visible !important;
